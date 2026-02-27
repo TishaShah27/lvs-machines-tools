@@ -16,66 +16,66 @@ const ProfilePage = () => {
   }
 
   // Load user orders
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   (() => {
     const loadOrders = async () => {
       try {
         setLoading(true);
-        
+
         // Get userId from user context or localStorage
         const userId = user?.id || user?.uid || localStorage.getItem('userId') || 'demo-user-123';
         console.log('Loading orders for userId:', userId);
-        
+
         // Fetch orders from backend
         try {
-          const response = await fetch(`http://localhost:5000/api/orders/user/${userId}`);
+          const response = await fetch(`/api/orders/user/${userId}`);
           console.log('Orders API response status:', response.status);
-          
+
           if (response.ok) {
             const data = await response.json();
             console.log('Orders API response data:', data);
-            
+
             if (data.success && data.orders) {
               setOrders(data.orders);
               console.log('Loaded orders:', data.orders);
@@ -240,14 +240,14 @@ const ProfilePage = () => {
         {/* Profile Navigation */}
         <div className="elegant-profile-nav animate-slide-in-up">
           <nav className="profile-tabs">
-            <button 
+            <button
               className={`tab-button ${activeTab === 'overview' ? 'active' : ''}`}
               onClick={() => setActiveTab('overview')}
             >
               <span className="tab-icon">🏠</span>
               <span className="tab-text">Overview</span>
             </button>
-            <button 
+            <button
               className={`tab-button ${activeTab === 'orders' ? 'active' : ''}`}
               onClick={() => setActiveTab('orders')}
             >
@@ -255,7 +255,7 @@ const ProfilePage = () => {
               <span className="tab-text">Orders</span>
               {orders.length > 0 && <span className="tab-badge">{orders.length}</span>}
             </button>
-            <button 
+            <button
               className={`tab-button ${activeTab === 'settings' ? 'active' : ''}`}
               onClick={() => setActiveTab('settings')}
             >
@@ -301,7 +301,7 @@ const ProfilePage = () => {
                     <div className="card-icon">📆</div>
                     <h3>Recent Orders</h3>
                     {orders.length > 0 && (
-                      <button 
+                      <button
                         className="view-all-btn"
                         onClick={() => setActiveTab('orders')}
                       >
@@ -315,7 +315,7 @@ const ProfilePage = () => {
                         <div className="empty-icon">📋</div>
                         <h4>No Orders Yet</h4>
                         <p>Start shopping to see your orders here</p>
-                        <button 
+                        <button
                           className="elegant-btn btn-primary"
                           onClick={() => navigate('/')}
                         >
@@ -383,7 +383,7 @@ const ProfilePage = () => {
                     <div className="empty-illustration">🛍️</div>
                     <h3>No Orders Found</h3>
                     <p>You haven't placed any orders yet. Start shopping to see your orders here.</p>
-                    <button 
+                    <button
                       className="elegant-btn btn-primary"
                       onClick={() => navigate('/')}
                     >
@@ -394,7 +394,12 @@ const ProfilePage = () => {
                 ) : (
                   <div className="orders-list">
                     {orders.map((order, index) => (
-                      <div key={index} className="elegant-order-card">
+                      <div
+                        key={index}
+                        className="elegant-order-card"
+                        onClick={() => handleViewOrder(order.orderId || order._id)}
+                        style={{ cursor: 'pointer' }}
+                      >
                         <div className="order-header">
                           <div className="order-id">
                             <h3>Order #{order.orderId || order._id}</h3>
@@ -440,26 +445,26 @@ const ProfilePage = () => {
                             <div className="detail-item">
                               <span className="detail-label">Payment Method</span>
                               <span className="detail-value">
-                                {order.paymentMethod === 'cod' ? 'Cash on Delivery' : 
-                                 order.paymentMethod === 'razorpay' ? 'Razorpay' : 
-                                 order.paymentMethod === 'card' ? 'Credit/Debit Card' : 
-                                 order.paymentMethod || 'N/A'}
+                                {order.paymentMethod === 'cod' ? 'Cash on Delivery' :
+                                  order.paymentMethod === 'razorpay' ? 'Razorpay' :
+                                    order.paymentMethod === 'card' ? 'Credit/Debit Card' :
+                                      order.paymentMethod || 'N/A'}
                               </span>
                             </div>
                           </div>
 
                           <div className="order-actions">
-                            <button 
-                              className="elegant-btn btn-outline"
-                              onClick={() => handleViewOrder(order.orderId || order._id)}
-                            >
+                            <div className="elegant-btn-ghost">
                               <span className="btn-icon">👁️</span>
                               <span className="btn-text">View Details</span>
-                            </button>
+                            </div>
                             {getOrderStatus(order).toLowerCase() !== 'delivered' && (
-                              <button 
+                              <button
                                 className="elegant-btn btn-primary"
-                                onClick={() => handleTrackOrder(order.orderId || order._id)}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleTrackOrder(order.orderId || order._id);
+                                }}
                               >
                                 <span className="btn-icon">📱</span>
                                 <span className="btn-text">Track Order</span>
@@ -496,7 +501,7 @@ const ProfilePage = () => {
                         </div>
                         <div className="setting-arrow">➤</div>
                       </button>
-                      
+
                       <button className="setting-item" onClick={handleChangePassword}>
                         <div className="setting-info">
                           <div className="setting-icon">🔒</div>
@@ -507,7 +512,7 @@ const ProfilePage = () => {
                         </div>
                         <div className="setting-arrow">➤</div>
                       </button>
-                      
+
                       <button className="setting-item danger" onClick={logout}>
                         <div className="setting-info">
                           <div className="setting-icon">📴</div>

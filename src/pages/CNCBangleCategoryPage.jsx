@@ -1,8 +1,9 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import './BangleCNCPage.css';
 
 const CNCBangleCategoryPage = () => {
+  const navigate = useNavigate();
   const products = [
     {
       id: 1,
@@ -56,13 +57,13 @@ const CNCBangleCategoryPage = () => {
             <span>/</span>
             <span>CNC Bangle and Ring Cutting</span>
           </div>
-          
+
           <div className="product-header">
             <h1 className="product-title">
               CNC Bangle and Ring Cutting Machines
             </h1>
             <p className="product-subtitle">
-              Comprehensive range of CNC machines for precision bangle and ring cutting applications. 
+              Comprehensive range of CNC machines for precision bangle and ring cutting applications.
               Professional-grade equipment for jewelry manufacturing and bangle production.
             </p>
           </div>
@@ -75,11 +76,11 @@ const CNCBangleCategoryPage = () => {
           <div className="intro-content">
             <h2>Our CNC Bangle Cutting Solutions</h2>
             <p>
-              At LVS Machine & Tools, we offer a comprehensive range of CNC bangle and ring cutting machines 
-              designed to meet diverse manufacturing needs. From standard models to advanced automated systems, 
+              At LVS Machine & Tools, we offer a comprehensive range of CNC bangle and ring cutting machines
+              designed to meet diverse manufacturing needs. From standard models to advanced automated systems,
               our machines deliver precision, reliability, and efficiency for jewelry and bangle production.
             </p>
-            
+
             {/* Video Section */}
             <div className="category-video">
               <h3>See Our Machines in Action</h3>
@@ -103,21 +104,26 @@ const CNCBangleCategoryPage = () => {
           <h2>Our CNC Bangle Cutting Machines</h2>
           <div className="products-grid">
             {products.map((product) => (
-              <div key={product.id} className="product-card">
+              <div
+                key={product.id}
+                className="product-card"
+                onClick={() => navigate(product.link)}
+                style={{ cursor: 'pointer' }}
+              >
                 <div className="product-image">
                   <img src={product.image} alt={product.name} />
                   <div className="product-overlay">
-                    <Link to={product.link} className="view-details-btn">
+                    <div className="view-details-btn">
                       View Details
-                    </Link>
+                    </div>
                   </div>
                 </div>
-                
+
                 <div className="product-info">
                   <h3 className="product-name">{product.name}</h3>
                   <p className="product-model">Model: {product.model}</p>
                   <p className="product-description">{product.description}</p>
-                  
+
                   <div className="product-features">
                     <h4>Key Features:</h4>
                     <ul>
@@ -126,19 +132,25 @@ const CNCBangleCategoryPage = () => {
                       ))}
                     </ul>
                   </div>
-                  
+
                   <div className="product-price">
                     <span className="price">{product.price}</span>
                     {product.price !== 'Ask Price' && <span className="price-unit">per Piece</span>}
                   </div>
-                  
+
                   <div className="product-actions">
-                    <Link to={product.link} className="btn btn-primary">
+                    <div className="btn btn-primary">
                       View Details
-                    </Link>
-                    <button className="btn btn-outline">
+                    </div>
+                    <button
+                      className="btn btn-outline"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        // Inquiry logic here or just keep it as is
+                      }}
+                    >
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                       </svg>
                       Inquiry
                     </button>
@@ -165,7 +177,7 @@ const CNCBangleCategoryPage = () => {
               <h3>Precision Engineering</h3>
               <p>Advanced CNC technology ensures accurate and consistent cutting results for all bangle types.</p>
             </div>
-            
+
             <div className="feature-item">
               <div className="feature-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -175,7 +187,7 @@ const CNCBangleCategoryPage = () => {
               <h3>High Efficiency</h3>
               <p>Optimized for fast production cycles while maintaining superior quality standards.</p>
             </div>
-            
+
             <div className="feature-item">
               <div className="feature-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -185,7 +197,7 @@ const CNCBangleCategoryPage = () => {
               <h3>Easy Maintenance</h3>
               <p>Designed for minimal maintenance requirements with accessible components and user-friendly operation.</p>
             </div>
-            
+
             <div className="feature-item">
               <div className="feature-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -205,9 +217,9 @@ const CNCBangleCategoryPage = () => {
           <div className="company-details">
             <h2>About LVS Machine & Tools</h2>
             <p>
-              With over 15 years of experience in manufacturing high-quality CNC machines, LVS Machine & Tools 
-              has established itself as a trusted name in the jewelry and bangle manufacturing industry. 
-              Our CNC bangle cutting machines are designed to meet the evolving needs of modern manufacturers, 
+              With over 15 years of experience in manufacturing high-quality CNC machines, LVS Machine & Tools
+              has established itself as a trusted name in the jewelry and bangle manufacturing industry.
+              Our CNC bangle cutting machines are designed to meet the evolving needs of modern manufacturers,
               combining cutting-edge technology with reliable performance.
             </p>
             <div className="company-stats">

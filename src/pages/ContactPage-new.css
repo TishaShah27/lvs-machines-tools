@@ -32,16 +32,18 @@
 
 .hero-title {
   font-size: 3.5rem;
-  font-weight: 700;
+  font-weight: 800;
   margin-bottom: 1.5rem;
   line-height: 1.2;
   position: relative;
-  z-index: 2;
+  z-index: 5; /* Higher z-index */
+  color: #ffffff !important; /* Force white */
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
 .text-blue {
-  color: #ffffff;
-  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.3);
+  color: #3498db !important; /* Vibrant blue instead of white */
+  text-shadow: 0 0 20px rgba(52, 152, 219, 0.4);
 }
 
 .hero-description {
@@ -106,14 +108,14 @@
 }
 
 .contact-info > p {
-  color: #666;
+  color: #333333;
   line-height: 1.8;
   margin-bottom: 2.5rem;
   font-size: 1.1rem;
 }
 
 .form-description {
-  color: #666;
+  color: #333333;
   line-height: 1.8;
   margin-bottom: 2.5rem;
   font-size: 1rem;
@@ -169,16 +171,17 @@
 
 .contact-item p,
 .contact-item a {
-  color: #333333;
+  color: #000000 !important;
   line-height: 1.6;
   margin: 0;
   font-size: 1rem;
+  font-weight: 600;
 }
 
 .contact-item a {
   color: #000000;
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
   transition: color 0.3s ease;
 }
 

@@ -69,7 +69,7 @@ const CheckoutPageNew = () => {
 
         // Regular cart flow
         const userId = localStorage.getItem('userId') || 'demo-user-123';
-        const response = await fetch(`http://localhost:5000/api/cart/${userId}`);
+        const response = await fetch(`/api/cart/${userId}`);
         const data = await response.json();
         
         if (data.success) {
@@ -101,7 +101,7 @@ const CheckoutPageNew = () => {
         // Load saved addresses from API
         try {
           const token = localStorage.getItem('token');
-          const response = await fetch('http://localhost:5000/api/auth/addresses', {
+          const response = await fetch('/api/auth/addresses', {
             headers: {
               'Authorization': `Bearer ${token}`
             }
@@ -167,7 +167,7 @@ const CheckoutPageNew = () => {
     
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5000/api/auth/addresses', {
+      const response = await fetch('/api/auth/addresses', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -243,7 +243,7 @@ const CheckoutPageNew = () => {
       };
       
       // Save order to backend
-      const response = await fetch('http://localhost:5000/api/orders', {
+      const response = await fetch('/api/orders', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -255,7 +255,7 @@ const CheckoutPageNew = () => {
       
       if (result.success) {
         // Clear cart
-        await fetch(`http://localhost:5000/api/cart/clear/${userId}`, { method: 'DELETE' });
+        await fetch(`/api/cart/clear/${userId}`, { method: 'DELETE' });
         
         showSuccess('Order placed successfully!');
         
@@ -332,7 +332,7 @@ const CheckoutPageNew = () => {
       console.log('Creating Razorpay order for amount:', total);
 
       // Create Razorpay order
-      const response = await fetch('http://localhost:5000/api/payment/create-order', {
+      const response = await fetch('/api/payment/create-order', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -399,7 +399,7 @@ const CheckoutPageNew = () => {
 
   const verifyRazorpayPayment = async (paymentResponse) => {
     try {
-      const response = await fetch('http://localhost:5000/api/payment/verify', {
+      const response = await fetch('/api/payment/verify', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -452,7 +452,7 @@ const CheckoutPageNew = () => {
       };
       
       // Save order to backend
-      const response = await fetch('http://localhost:5000/api/orders', {
+      const response = await fetch('/api/orders', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -464,7 +464,7 @@ const CheckoutPageNew = () => {
       
       if (result.success) {
         // Clear cart
-        await fetch(`http://localhost:5000/api/cart/clear/${userId}`, { method: 'DELETE' });
+        await fetch(`/api/cart/clear/${userId}`, { method: 'DELETE' });
         
         showSuccess('Payment successful! Order confirmed.');
         

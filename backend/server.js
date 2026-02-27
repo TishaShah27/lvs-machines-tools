@@ -26,7 +26,7 @@ const adminCategoryRoutes = require('./routes/admin/categories');
 const adminDashboardRoutes = require('./routes/admin/dashboard');
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5001;
 console.log('Starting server with payment routes...');
 
 // Middleware

@@ -30,6 +30,7 @@ import ContactPage from './pages/ContactPage';
 import QualityPage from './pages/QualityPage';
 import InquiryPage from './pages/InquiryPage';
 import Footer from './components/Footer';
+import ScrollToTop from './components/ScrollToTop';
 import './App.css';
 
 function App() {
@@ -37,43 +38,44 @@ function App() {
     <AuthContextProvider>
       <ToastProvider>
         <Router>
+          <ScrollToTop />
           <div className="app">
             <Navbar />
             <main className="main-content" style={{ paddingTop: '80px' }}>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/categories" element={<CategoriesPage />} />
-              <Route path="/products" element={<ProductsPageNew />} />
-              <Route path="/products-old" element={<ProductsPage />} />
-              <Route path="/product/:id" element={<ProductDetailPage />} />
-              <Route path="/wishlist" element={<WishlistPage />} />
-              <Route path="/cnc-9axis-machine" element={<CNC9AxisPage />} />
-              <Route path="/bangle-cnc-cutting-machine" element={<BangleCNCPage />} />
-              <Route path="/cnc-bangle-cutting-machine" element={<CNCBangleCuttingPage />} />
-              <Route path="/cnc-bangle-flat-half-round" element={<CNCBangleFlatHalfRoundPage />} />
-              <Route path="/cnc-bangle-mr5" element={<CNCBangleMR5Page />} />
-              <Route path="/bangle-cutting-semi-auto" element={<BangleCuttingSemiAutoPage />} />
-              <Route path="/cnc-bangle-category" element={<CNCBangleCategoryPage />} />
-              <Route path="/cart" element={<CartPage />} />
-              <Route path="/checkout" element={<CheckoutPageNew />} />
-              <Route path="/checkout-old" element={<CheckoutPageEnhanced />} />
-              <Route path="/order-confirmation/:orderId" element={<OrderConfirmationPageEnhanced />} />
-              <Route path="/orders" element={<OrdersPageNew />} />
-              <Route path="/track-order/:orderId" element={<OrderTrackingPage />} />
-              <Route path="/order-tracking/:orderId" element={<OrderTrackingPage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/quality" element={<QualityPage />} />
-              <Route path="/inquiry" element={<InquiryPage />} />
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/signup" element={<SignupPage />} />
-              <Route path="/profile" element={<ProfilePageNew />} />
-              {/* Add more routes here later */}
-            </Routes>
-          </main>
-          <Footer />
-        </div>
-      </Router>
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/categories" element={<CategoriesPage />} />
+                <Route path="/products" element={<ProductsPageNew />} />
+                <Route path="/products-old" element={<ProductsPage />} />
+                <Route path="/product/:id" element={<ProductDetailPage />} />
+                <Route path="/wishlist" element={<WishlistPage />} />
+                <Route path="/cnc-9axis-machine" element={<CNC9AxisPage />} />
+                <Route path="/bangle-cnc-cutting-machine" element={<BangleCNCPage />} />
+                <Route path="/cnc-bangle-cutting-machine" element={<CNCBangleCuttingPage />} />
+                <Route path="/cnc-bangle-flat-half-round" element={<CNCBangleFlatHalfRoundPage />} />
+                <Route path="/cnc-bangle-mr5" element={<CNCBangleMR5Page />} />
+                <Route path="/bangle-cutting-semi-auto" element={<BangleCuttingSemiAutoPage />} />
+                <Route path="/cnc-bangle-category" element={<CNCBangleCategoryPage />} />
+                <Route path="/cart" element={<CartPage />} />
+                <Route path="/checkout" element={<CheckoutPageNew />} />
+                <Route path="/checkout-old" element={<CheckoutPageEnhanced />} />
+                <Route path="/order-confirmation/:orderId" element={<OrderConfirmationPageEnhanced />} />
+                <Route path="/orders" element={<OrdersPageNew />} />
+                <Route path="/track-order/:orderId" element={<OrderTrackingPage />} />
+                <Route path="/order-tracking/:orderId" element={<OrderTrackingPage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/contact" element={<ContactPage />} />
+                <Route path="/quality" element={<QualityPage />} />
+                <Route path="/inquiry" element={<InquiryPage />} />
+                <Route path="/login" element={<LoginPage />} />
+                <Route path="/signup" element={<SignupPage />} />
+                <Route path="/profile" element={<ProfilePageNew />} />
+                {/* Add more routes here later */}
+              </Routes>
+            </main>
+            <Footer />
+          </div>
+        </Router>
       </ToastProvider>
     </AuthContextProvider>
   );

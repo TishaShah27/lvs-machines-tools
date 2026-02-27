@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import './CategoriesPage.css';
 
@@ -174,18 +174,19 @@ const CategoriesPage = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [loading, setLoading] = useState(true);
   const [productCounts, setProductCounts] = useState({});
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         setLoading(true);
         const [categoriesRes, productsRes] = await Promise.all([
-          axios.get('http://localhost:5000/api/categories'),
-          axios.get('http://localhost:5000/api/products')
+          axios.get('/api/categories'),
+          axios.get('/api/products')
         ]);
-        
+
         setCategories(categoriesRes.data.data || defaultCategories);
-        
+
         // Count products per category
         if (productsRes.data.success) {
           const counts = {};
@@ -201,7 +202,7 @@ const CategoriesPage = () => {
         setLoading(false);
       }
     };
-    
+
     fetchData();
   }, []);
 
@@ -248,7 +249,7 @@ const CategoriesPage = () => {
           <p className="page-subtitle">
             From precision jewelry fabrication to automated cutting solutions, find the machinery that powers your production.
           </p>
-          
+
           {/* Search Bar */}
           <form className="search-form" onSubmit={handleSearchSubmit}>
             <div className="search-container">
@@ -261,7 +262,7 @@ const CategoriesPage = () => {
               />
               <button type="submit" className="search-button">
                 <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                  <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
               </button>
             </div>
@@ -274,7 +275,12 @@ const CategoriesPage = () => {
         <div className="container">
           <div className="categories-grid">
             {filteredCategories.map((category) => (
-              <div key={category._id} className="category-card">
+              <div
+                key={category._id}
+                className="category-card"
+                onClick={() => navigate(`/products?category=${category.slug}`)}
+                style={{ cursor: 'pointer' }}
+              >
                 <div className="category-image-wrapper">
                   <img
                     src={category.image}
@@ -285,26 +291,23 @@ const CategoriesPage = () => {
                     }}
                   />
                 </div>
-                
+
                 <div className="category-content">
                   <h3 className="category-title">{category.name}</h3>
-                  
+
                   {category.subcategories && (
                     <p className="category-subcategories">{category.subcategories}</p>
                   )}
-                  
+
                   <p className="category-description">{category.description}</p>
-                  
+
                   <p className="category-count">
                     {productCounts[category.slug] || category.productCount || 0} Products Available
                   </p>
-                  
-                  <Link 
-                    to={`/products?category=${category.slug}`} 
-                    className="category-cta"
-                  >
+
+                  <div className="category-cta">
                     View Products →
-                  </Link>
+                  </div>
                 </div>
               </div>
             ))}

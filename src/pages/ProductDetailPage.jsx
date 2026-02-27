@@ -20,7 +20,7 @@ const ProductDetailPage = () => {
   // Function to handle add to cart
   const handleAddToCart = async () => {
     if (!product) return;
-    
+
     try {
       const result = await addToCart(product._id, quantity, product.price);
       if (result.success) {
@@ -37,7 +37,7 @@ const ProductDetailPage = () => {
   // Function to handle buy now - Direct to checkout
   const handleBuyNow = async () => {
     if (!product) return;
-    
+
     // Create a buy now item for direct checkout
     const buyNowItem = {
       _id: product._id,
@@ -54,9 +54,9 @@ const ProductDetailPage = () => {
       quantity: quantity,
       image: product.image || product.images?.[0] || '/images/placeholder-product.svg'
     };
-    
+
     console.log('Buy Now clicked for:', product.name, 'Quantity:', quantity);
-    
+
     // Navigate to checkout page with buy now item
     navigate('/checkout', {
       state: {
@@ -75,7 +75,7 @@ const ProductDetailPage = () => {
   const fetchProductDetails = useCallback(async () => {
     try {
       setLoading(true);
-      
+
       // Sample product data for fallback
       const sampleProduct = {
         _id: id,
@@ -104,15 +104,15 @@ const ProductDetailPage = () => {
           ]
         }
       };
-      
+
       try {
         const [productRes, allProductsRes] = await Promise.all([
-          axios.get(`http://localhost:5000/api/products/${id}`),
-          axios.get('http://localhost:5000/api/products')
+          axios.get(`/api/products/${id}`),
+          axios.get('/api/products')
         ]);
-        
+
         setProduct(productRes.data.data);
-        
+
         // Get related products from same category
         const related = allProductsRes.data.data
           .filter(p => p.category === productRes.data.data.category && p._id !== id)
@@ -181,8 +181,8 @@ const ProductDetailPage = () => {
             {/* Product Images */}
             <div className="product-images animate-slide-in-left">
               <div className="main-image-container">
-                <img 
-                  src={product.images?.[selectedImage] || product.image || '/images/placeholder-product.svg'} 
+                <img
+                  src={product.images?.[selectedImage] || product.image || '/images/placeholder-product.svg'}
                   alt={product.name}
                   className="main-product-image"
                   onError={(e) => {
@@ -193,11 +193,11 @@ const ProductDetailPage = () => {
                   <span className="quality-badge">Premium Quality</span>
                 </div>
               </div>
-              
+
               {product.images && product.images.length > 1 && (
                 <div className="image-thumbnails">
                   {product.images.map((img, index) => (
-                    <div 
+                    <div
                       key={index}
                       className={`thumbnail ${selectedImage === index ? 'active' : ''}`}
                       onClick={() => setSelectedImage(index)}
@@ -214,13 +214,13 @@ const ProductDetailPage = () => {
               <div className="product-header">
                 <span className="product-category-tag">{product.categoryName}</span>
                 <h1 className="product-name">{product.name}</h1>
-                
+
                 {/* Rating and Reviews */}
                 <div className="rating-section">
                   <div className="stars">
                     {[1, 2, 3, 4, 5].map((star) => (
-                      <span 
-                        key={star} 
+                      <span
+                        key={star}
                         className={star <= averageRating ? 'star filled' : 'star'}
                       >
                         ★
@@ -229,7 +229,7 @@ const ProductDetailPage = () => {
                   </div>
                   <span className="rating-text">({averageRating}) • 127 reviews</span>
                 </div>
-                
+
                 <p className="product-description">{product.description}</p>
               </div>
 
@@ -258,78 +258,84 @@ const ProductDetailPage = () => {
               </div>
 
               <div className="quantity-section">
-                <label className="quantity-label">Quantity:</label>
+                <label className="quantity-label">Quantity</label>
                 <div className="quantity-controls">
-                  <button 
+                  <button
                     className="quantity-btn"
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                    aria-label="Decrease quantity"
                   >
-                    −
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                      <path d="M5 12h14" strokeLinecap="round" />
+                    </svg>
                   </button>
                   <span className="quantity-value">{quantity}</span>
-                  <button 
+                  <button
                     className="quantity-btn"
                     onClick={() => setQuantity(quantity + 1)}
+                    aria-label="Increase quantity"
                   >
-                    +
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                      <path d="M12 5v14M5 12h14" strokeLinecap="round" />
+                    </svg>
                   </button>
                 </div>
               </div>
 
               <div className="action-buttons">
-                <button className="btn-buy-now" onClick={handleBuyNow}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path d="M9 22C9.55228 22 10 21.5523 10 21C10 20.4477 9.55228 20 9 20C8.44772 20 8 20.4477 8 21C8 21.5523 8.44772 22 9 22Z" fill="currentColor"/>
-                    <path d="M20 22C20.5523 22 21 21.5523 21 21C21 20.4477 20.5523 20 20 20C19.4477 20 19 20.4477 19 21C19 21.5523 19.4477 22 20 22Z" fill="currentColor"/>
-                    <path d="M1 1H5L7.68 14.39C7.77144 14.8504 8.02191 15.264 8.38755 15.5583C8.75318 15.8526 9.2107 16.009 9.68 16H19.4C19.8693 16.009 20.3268 15.8526 20.6925 15.5583C21.0581 15.264 21.3086 14.8504 21.4 14.39L23 6H6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                  Buy Now
-                </button>
-                <button className="btn-add-to-cart" onClick={handleAddToCart}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path d="M3 3H5L5.4 5M7 13H17L21 5H5.4M7 13L5.4 5M7 13L4.7 15.3C4.3 15.7 4.6 16.4 5.1 16.4H17M17 13V16.4H17M9 19.5A1.5 1.5 0 1 1 10.5 21A1.5 1.5 0 0 1 9 19.5ZM20 19.5A1.5 1.5 0 1 1 21.5 21A1.5 1.5 0 0 1 20 19.5Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                  Add to Cart
-                </button>
-                <button 
+                <div className="main-actions">
+                  <button className="btn-buy-now" onClick={handleBuyNow}>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    Buy Now
+                  </button>
+                  <button className="btn-add-to-cart" onClick={handleAddToCart}>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    Add to Cart
+                  </button>
+                </div>
+
+                <button
                   className={`btn-wishlist ${isInWishlist ? 'active' : ''}`}
                   onClick={handleWishlistToggle}
-                  title="Add to Wishlist"
                 >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill={isInWishlist ? "currentColor" : "none"}/>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill={isInWishlist ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
-                  {isInWishlist ? 'In Wishlist' : 'Add to Wishlist'}
+                  {isInWishlist ? 'Saved to Wishlist' : 'Add to Wishlist'}
                 </button>
               </div>
 
-              <div className="product-features">
-                <div className="feature-item">
-                  <div className="feature-icon">🚚</div>
-                  <div className="feature-text">
-                    <strong>Free Shipping</strong>
-                    <span>On orders above ₹50,000</span>
+              <div className="product-features-grid">
+                <div className="feature-card">
+                  <div className="feature-icon-wrapper">🚀</div>
+                  <div className="feature-info">
+                    <h4>Free Shipping</h4>
+                    <p>On orders above ₹50k</p>
                   </div>
                 </div>
-                <div className="feature-item">
-                  <div className="feature-icon">🛡️</div>
-                  <div className="feature-text">
-                    <strong>2 Year Warranty</strong>
-                    <span>Comprehensive coverage</span>
+                <div className="feature-card">
+                  <div className="feature-icon-wrapper">🛡️</div>
+                  <div className="feature-info">
+                    <h4>2 Year Warranty</h4>
+                    <p>Genuine coverage</p>
                   </div>
                 </div>
-                <div className="feature-item">
-                  <div className="feature-icon">🔧</div>
-                  <div className="feature-text">
-                    <strong>Expert Support</strong>
-                    <span>24/7 technical assistance</span>
+                <div className="feature-card">
+                  <div className="feature-icon-wrapper">🛠️</div>
+                  <div className="feature-info">
+                    <h4>Expert Support</h4>
+                    <p>24/7 technical help</p>
                   </div>
                 </div>
-                <div className="feature-item">
-                  <div className="feature-icon">🔄</div>
-                  <div className="feature-text">
-                    <strong>Easy Returns</strong>
-                    <span>30-day return policy</span>
+                <div className="feature-card">
+                  <div className="feature-icon-wrapper">🔄</div>
+                  <div className="feature-info">
+                    <h4>Easy Returns</h4>
+                    <p>30-day policy</p>
                   </div>
                 </div>
               </div>
@@ -343,25 +349,25 @@ const ProductDetailPage = () => {
         <div className="container">
           <div className="tabs-container animate-fade-in">
             <div className="tabs-header">
-              <button 
+              <button
                 className={`tab-btn ${activeTab === 'overview' ? 'active' : ''}`}
                 onClick={() => setActiveTab('overview')}
               >
                 Overview
               </button>
-              <button 
+              <button
                 className={`tab-btn ${activeTab === 'specifications' ? 'active' : ''}`}
                 onClick={() => setActiveTab('specifications')}
               >
                 Specifications
               </button>
-              <button 
+              <button
                 className={`tab-btn ${activeTab === 'reviews' ? 'active' : ''}`}
                 onClick={() => setActiveTab('reviews')}
               >
                 Reviews ({reviews.length || 127})
               </button>
-              <button 
+              <button
                 className={`tab-btn ${activeTab === 'shipping' ? 'active' : ''}`}
                 onClick={() => setActiveTab('shipping')}
               >
@@ -453,8 +459,8 @@ const ProductDetailPage = () => {
                         <span className="rating-number">{averageRating}</span>
                         <div className="stars">
                           {[1, 2, 3, 4, 5].map((star) => (
-                            <span 
-                              key={star} 
+                            <span
+                              key={star}
                               className={star <= averageRating ? 'star filled' : 'star'}
                             >
                               ★
@@ -465,7 +471,7 @@ const ProductDetailPage = () => {
                       </div>
                     </div>
                   </div>
-                  
+
                   <div className="sample-reviews">
                     <div className="review-item">
                       <div className="review-header">
@@ -477,7 +483,7 @@ const ProductDetailPage = () => {
                       <p>"Excellent machine quality and performance. Very satisfied with the purchase."</p>
                       <small>Verified Purchase • 2 months ago</small>
                     </div>
-                    
+
                     <div className="review-item">
                       <div className="review-header">
                         <strong>Priya Shah</strong>
@@ -505,7 +511,7 @@ const ProductDetailPage = () => {
                         <li>Professional installation service available</li>
                       </ul>
                     </div>
-                    
+
                     <div className="info-section">
                       <h4>🔄 Return Policy</h4>
                       <ul>
@@ -515,7 +521,7 @@ const ProductDetailPage = () => {
                         <li>Refund processed within 7-10 business days</li>
                       </ul>
                     </div>
-                    
+
                     <div className="info-section">
                       <h4>🛡️ Warranty</h4>
                       <ul>
@@ -538,7 +544,7 @@ const ProductDetailPage = () => {
         <div className="container">
           <div className="specs-container animate-fade-in">
             <h2 className="section-title">Quick Specifications</h2>
-            
+
             {product.specifications ? (
               <div className="specs-grid">
                 <div className="spec-card">
@@ -597,22 +603,24 @@ const ProductDetailPage = () => {
             <h2 className="section-title">You Might Also Like</h2>
             <div className="related-products-grid">
               {relatedProducts.map((relatedProduct) => (
-                <div key={relatedProduct._id} className="related-product-card hover-lift">
+                <div
+                  key={relatedProduct._id}
+                  className="related-product-card hover-lift"
+                  onClick={() => navigate(`/product/${relatedProduct._id}`)}
+                  style={{ cursor: 'pointer' }}
+                >
                   <div className="related-image">
-                    <img 
-                      src={relatedProduct.image || '/images/placeholder-product.svg'} 
+                    <img
+                      src={relatedProduct.image || '/images/placeholder-product.svg'}
                       alt={relatedProduct.name}
                     />
                   </div>
                   <div className="related-info">
                     <h4>{relatedProduct.name}</h4>
                     <p>{relatedProduct.description?.substring(0, 60)}...</p>
-                    <Link 
-                      to={`/product/${relatedProduct._id}`} 
-                      className="related-btn"
-                    >
+                    <div className="related-btn">
                       View Details
-                    </Link>
+                    </div>
                   </div>
                 </div>
               ))}

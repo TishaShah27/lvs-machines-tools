@@ -19,17 +19,17 @@ const Navbar = () => {
     };
 
     window.addEventListener('scroll', handleScroll);
-    
+
     // Fetch cart count
     fetchCartCount();
-    
+
     // Listen for cart updates
     const handleCartUpdate = () => {
       fetchCartCount();
     };
-    
+
     window.addEventListener('cartUpdated', handleCartUpdate);
-    
+
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('cartUpdated', handleCartUpdate);
@@ -39,8 +39,8 @@ const Navbar = () => {
   const fetchCartCount = async () => {
     try {
       const userId = localStorage.getItem('userId') || 'demo-user-123';
-      const response = await axios.get(`http://localhost:5000/api/cart/${userId}`);
-      
+      const response = await axios.get(`/api/cart/${userId}`);
+
       if (response.data.success && response.data.items) {
         const totalItems = response.data.items.reduce((total, item) => total + item.quantity, 0);
         setCartCount(totalItems);
@@ -70,6 +70,23 @@ const Navbar = () => {
     return location.pathname === path;
   };
 
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const handleSearch = (e) => {
+    if (e) e.preventDefault();
+    if (searchTerm.trim()) {
+      navigate(`/products?search=${encodeURIComponent(searchTerm.trim())}`);
+      setSearchTerm(''); // Clear search after navigation
+      setIsMenuOpen(false); // Close mobile menu if open
+    }
+  };
+
+  const handleKeyPress = (e) => {
+    if (e.key === 'Enter') {
+      handleSearch();
+    }
+  };
+
   return (
     <nav className={`navbar ${isScrolled ? 'navbar-scrolled' : ''}`}>
       <div className="navbar-container">
@@ -83,44 +100,44 @@ const Navbar = () => {
           {/* Desktop Navigation Menu */}
           <ul className="navbar-menu">
             <li>
-              <Link 
-                to="/" 
+              <Link
+                to="/"
                 className={`navbar-link ${isActiveLink('/') ? 'active' : ''}`}
               >
                 Home
               </Link>
             </li>
-            
+
             <li>
-              <Link 
-                to="/categories" 
+              <Link
+                to="/categories"
                 className={`navbar-link ${isActiveLink('/categories') ? 'active' : ''}`}
               >
                 Categories
               </Link>
             </li>
-            
+
             <li>
-              <Link 
-                to="/products" 
+              <Link
+                to="/products"
                 className={`navbar-link ${isActiveLink('/products') ? 'active' : ''}`}
               >
                 Products
               </Link>
             </li>
-            
+
             <li>
-              <Link 
-                to="/about" 
+              <Link
+                to="/about"
                 className={`navbar-link ${isActiveLink('/about') ? 'active' : ''}`}
               >
                 About
               </Link>
             </li>
-            
+
             <li>
-              <Link 
-                to="/contact" 
+              <Link
+                to="/contact"
                 className={`navbar-link ${isActiveLink('/contact') ? 'active' : ''}`}
               >
                 Contact
@@ -132,12 +149,15 @@ const Navbar = () => {
           <div className="navbar-actions">
             {/* Search Bar */}
             <div className="search-container">
-              <input 
-                type="text" 
-                className="search-input" 
+              <input
+                type="text"
+                className="search-input"
                 placeholder="Search products..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                onKeyPress={handleKeyPress}
               />
-              <button className="search-btn">
+              <button className="search-btn" onClick={handleSearch}>
                 🔍
               </button>
             </div>
@@ -167,10 +187,10 @@ const Navbar = () => {
                     {user?.firstName || user?.name || 'User'}
                   </span>
                   <svg className="dropdown-arrow" width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"/>
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
                   </svg>
                 </button>
-                
+
                 {showUserMenu && (
                   <div className="user-dropdown">
                     <div className="user-info">
@@ -185,40 +205,40 @@ const Navbar = () => {
                       </div>
                       <div className="user-details">
                         <span className="user-display-name">
-                          {user?.firstName && user?.lastName 
-                            ? `${user.firstName} ${user.lastName}` 
+                          {user?.firstName && user?.lastName
+                            ? `${user.firstName} ${user.lastName}`
                             : user?.name || 'User'}
                         </span>
                         <span className="user-email">{user?.email || 'user@example.com'}</span>
                       </div>
                     </div>
-                    
+
                     <div className="user-menu-divider"></div>
-                    
+
                     <Link to="/profile" className="user-menu-link" onClick={() => setShowUserMenu(false)}>
                       <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                       </svg>
                       Profile Settings
                     </Link>
                     <Link to="/wishlist" className="user-menu-link" onClick={() => setShowUserMenu(false)}>
                       <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
                       </svg>
                       My Wishlist
                     </Link>
                     <Link to="/orders" className="user-menu-link" onClick={() => setShowUserMenu(false)}>
                       <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                       </svg>
                       My Orders
                     </Link>
-                    
+
                     <div className="user-menu-divider"></div>
-                    
+
                     <button onClick={handleLogout} className="logout-btn">
                       <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
                       </svg>
                       Logout
                     </button>
@@ -235,9 +255,9 @@ const Navbar = () => {
                 </Link>
               </div>
             )}
-            
+
             {/* Mobile Menu Toggle */}
-            <button 
+            <button
               onClick={toggleMenu}
               className={`mobile-menu-toggle ${isMenuOpen ? 'active' : ''}`}
             >
@@ -257,31 +277,31 @@ const Navbar = () => {
               Home
             </Link>
           </li>
-          
+
           <li>
             <Link to="/categories" className="mobile-menu-link" onClick={() => setIsMenuOpen(false)}>
               Categories
             </Link>
           </li>
-          
+
           <li>
             <Link to="/products" className="mobile-menu-link" onClick={() => setIsMenuOpen(false)}>
               Products
             </Link>
           </li>
-          
+
           <li>
             <Link to="/about" className="mobile-menu-link" onClick={() => setIsMenuOpen(false)}>
               About
             </Link>
           </li>
-          
+
           <li>
             <Link to="/contact" className="mobile-menu-link" onClick={() => setIsMenuOpen(false)}>
               Contact
             </Link>
           </li>
-          
+
           {/* Mobile Auth Section */}
           <li className="mobile-auth-section">
             {isAuthenticated ? (

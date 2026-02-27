@@ -47,10 +47,10 @@ const OrdersPage = () => {
     try {
       setLoading(true);
       const userId = localStorage.getItem('userId') || 'demo-user-123';
-      
+
       // First try backend API
       try {
-        const response = await axios.get(`http://localhost:5000/api/orders/user/${userId}`);
+        const response = await axios.get(`/api/orders/user/${userId}`);
         if (response.data.success) {
           setOrders(response.data.orders);
           console.log('Orders loaded from backend:', response.data.orders);
@@ -114,10 +114,10 @@ const OrdersPage = () => {
     const existingOrders = JSON.parse(localStorage.getItem('lvsOrders') || '[]');
     existingOrders.push(testOrder);
     localStorage.setItem('lvsOrders', JSON.stringify(existingOrders));
-    
+
     // Update state immediately
     setOrders(existingOrders);
-    
+
     console.log('✅ Test order created:', testOrder);
     alert(`✅ Test order ${testOrder.orderId} created successfully!`);
   };
@@ -140,13 +140,13 @@ const OrdersPage = () => {
     try {
       setLoading(true);
       console.log('🔄 Starting order sync to backend...');
-      
+
       const result = await syncOrdersToBackend();
-      
+
       if (result.success) {
         console.log('✅ Sync completed:', result.message);
         alert(`✅ ${result.message}`);
-        
+
         // Refresh orders after sync
         await fetchOrders();
       } else {
@@ -238,7 +238,7 @@ const OrdersPage = () => {
       quantity: item.quantity,
       image: item.image || item.productId?.images?.[0] || '/images/placeholder-product.svg'
     }));
-    
+
     localStorage.setItem('lvsCartItems', JSON.stringify(cartItems));
     window.dispatchEvent(new CustomEvent('cartUpdated'));
     navigate('/checkout');
@@ -246,7 +246,7 @@ const OrdersPage = () => {
 
   const handleCancelOrder = async (order) => {
     console.log('🔴 Cancel button clicked for order:', order.orderId || order._id, 'Status:', order.orderStatus);
-    
+
     // Check if order can be cancelled
     const cancellableStatuses = ['order placed', 'placed', 'packed', 'processing', 'confirmed', 'pending'];
     if (!cancellableStatuses.includes(order.orderStatus?.toLowerCase())) {
@@ -267,20 +267,20 @@ const OrdersPage = () => {
     try {
       // Try to cancel via backend API
       try {
-        const response = await axios.patch(`http://localhost:5000/api/orders/${order._id || order.orderId}/cancel`, {
+        const response = await axios.patch(`/api/orders/${order._id || order.orderId}/cancel`, {
           cancelReason: 'Cancelled by customer'
         });
 
         if (response.data.success) {
           // Update local orders state
-          setOrders(prevOrders => 
-            prevOrders.map(o => 
-              (o._id === order._id || o.orderId === order.orderId) 
+          setOrders(prevOrders =>
+            prevOrders.map(o =>
+              (o._id === order._id || o.orderId === order.orderId)
                 ? { ...o, orderStatus: 'Cancelled', cancelledAt: new Date().toISOString(), cancelReason: 'Cancelled by customer' }
                 : o
             )
           );
-          
+
           // Show success message
           setError(''); // Clear any previous errors
           alert(`Order ${order.orderId || order._id} has been cancelled successfully! 🎯`);
@@ -288,15 +288,15 @@ const OrdersPage = () => {
         } else {
           throw new Error(response.data.message || 'Failed to cancel order');
         }
-  } catch {
+      } catch {
         console.log('Backend not available, updating locally');
-        
+
         // Fallback: Update localStorage
         const savedOrders = localStorage.getItem('lvsOrders');
         if (savedOrders) {
           const parsedOrders = JSON.parse(savedOrders);
-          const updatedOrders = parsedOrders.map(o => 
-            (o._id === order._id || o.orderId === order.orderId) 
+          const updatedOrders = parsedOrders.map(o =>
+            (o._id === order._id || o.orderId === order.orderId)
               ? { ...o, orderStatus: 'Cancelled', cancelledAt: new Date().toISOString(), cancelReason: 'Cancelled by customer' }
               : o
           );
@@ -304,9 +304,9 @@ const OrdersPage = () => {
         }
 
         // Update state
-        setOrders(prevOrders => 
-          prevOrders.map(o => 
-            (o._id === order._id || o.orderId === order.orderId) 
+        setOrders(prevOrders =>
+          prevOrders.map(o =>
+            (o._id === order._id || o.orderId === order.orderId)
               ? { ...o, orderStatus: 'Cancelled', cancelledAt: new Date().toISOString(), cancelReason: 'Cancelled by customer' }
               : o
           )
@@ -355,7 +355,7 @@ const OrdersPage = () => {
 
         {/* Filter Tabs */}
         <div className="orders-filters animate-slide-in-left">
-          <button 
+          <button
             className={`filter-btn ${filter === 'all' ? 'active' : ''}`}
             onClick={() => setFilter('all')}
           >
@@ -363,7 +363,7 @@ const OrdersPage = () => {
             <span>All Orders</span>
             <span className="filter-count">{orders.length}</span>
           </button>
-          <button 
+          <button
             className={`filter-btn ${filter === 'pending' ? 'active' : ''}`}
             onClick={() => setFilter('pending')}
           >
@@ -373,7 +373,7 @@ const OrdersPage = () => {
               {orders.filter(o => !['delivered', 'cancelled'].includes(o.orderStatus?.toLowerCase())).length}
             </span>
           </button>
-          <button 
+          <button
             className={`filter-btn ${filter === 'delivered' ? 'active' : ''}`}
             onClick={() => setFilter('delivered')}
           >
@@ -383,7 +383,7 @@ const OrdersPage = () => {
               {orders.filter(o => o.orderStatus?.toLowerCase() === 'delivered').length}
             </span>
           </button>
-          <button 
+          <button
             className={`filter-btn ${filter === 'cancelled' ? 'active' : ''}`}
             onClick={() => setFilter('cancelled')}
           >
@@ -397,7 +397,7 @@ const OrdersPage = () => {
 
         {/* Action Buttons */}
         <div className="orders-actions" style={{ marginTop: '16px', textAlign: 'center', display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-          <button 
+          <button
             onClick={refreshOrders}
             className="btn"
             style={{
@@ -421,7 +421,7 @@ const OrdersPage = () => {
             🔄 Refresh Orders
           </button>
 
-          <button 
+          <button
             onClick={createTestOrder}
             className="btn"
             style={{
@@ -445,7 +445,7 @@ const OrdersPage = () => {
             ➕ Create Test Order
           </button>
 
-          <button 
+          <button
             onClick={handleSyncOrders}
             className="btn"
             style={{
@@ -469,9 +469,9 @@ const OrdersPage = () => {
           >
             🔄 Sync to Backend
           </button>
-          
+
           {orders.length > 0 && (
-            <button 
+            <button
               onClick={clearAllOrders}
               className="btn"
               style={{
@@ -516,12 +516,12 @@ const OrdersPage = () => {
               </div>
               <h2>
                 {filter === 'all' ? 'No orders yet' :
-                 filter === 'delivered' ? 'No delivered orders' :
-                 filter === 'cancelled' ? 'No cancelled orders' :
-                 'No orders in progress'}
+                  filter === 'delivered' ? 'No delivered orders' :
+                    filter === 'cancelled' ? 'No cancelled orders' :
+                      'No orders in progress'}
               </h2>
               <p>
-                {filter === 'all' 
+                {filter === 'all'
                   ? 'Start shopping to see your orders here'
                   : `You don't have any ${filter} orders at the moment`}
               </p>
@@ -534,7 +534,12 @@ const OrdersPage = () => {
           ) : (
             <div className="orders-list">
               {filteredOrders.map((order) => (
-                <div key={order._id || order.orderId} className="order-card hover-lift">
+                <div
+                  key={order._id || order.orderId}
+                  className="order-card hover-lift"
+                  onClick={() => handleOrderClick(order.orderId || order._id)}
+                  style={{ cursor: 'pointer' }}
+                >
                   <div className="order-header">
                     <div className="order-info">
                       <div className="order-number">
@@ -547,7 +552,7 @@ const OrdersPage = () => {
                       </div>
                     </div>
                     <div className="order-status">
-                      <div 
+                      <div
                         className="status-badge"
                         style={{ backgroundColor: getStatusColor(order.orderStatus) }}
                       >
@@ -563,8 +568,8 @@ const OrdersPage = () => {
                       {order.items?.slice(0, 2).map((item, index) => (
                         <div key={index} className="item-preview">
                           <div className="item-image">
-                            <img 
-                              src={item.image || item.productId?.images?.[0] || '/images/placeholder-product.svg'} 
+                            <img
+                              src={item.image || item.productId?.images?.[0] || '/images/placeholder-product.svg'}
                               alt={item.name || item.productId?.name || 'Product'}
                               onError={(e) => {
                                 e.target.style.display = 'none';
@@ -595,10 +600,10 @@ const OrdersPage = () => {
                       <div className="summary-row">
                         <span className="summary-label">Payment:</span>
                         <span className="summary-value">
-                          {order.paymentMethod === 'cod' ? 'Cash on Delivery' : 
-                           order.paymentMethod === 'card' ? 'Credit/Debit Card' : 
-                           order.paymentMethod === 'razorpay' ? 'Razorpay' :
-                           order.paymentMethod || 'COD'}
+                          {order.paymentMethod === 'cod' ? 'Cash on Delivery' :
+                            order.paymentMethod === 'card' ? 'Credit/Debit Card' :
+                              order.paymentMethod === 'razorpay' ? 'Razorpay' :
+                                order.paymentMethod || 'COD'}
                         </span>
                       </div>
                     </div>
@@ -606,17 +611,17 @@ const OrdersPage = () => {
 
                   <div className="order-footer">
                     <div className="order-actions">
-                      <button 
-                        onClick={() => handleOrderClick(order.orderId || order._id)}
-                        className="btn btn-outline btn-sm"
-                      >
+                      <div className="btn-ghost btn-sm">
                         <span className="btn-icon">👁️</span>
                         <span>View Details</span>
-                      </button>
-                      
+                      </div>
+
                       {order.orderStatus?.toLowerCase() !== 'cancelled' && (
-                        <button 
-                          onClick={() => navigate(`/order-tracking/${order.orderId || order._id}`)}
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            navigate(`/order-tracking/${order.orderId || order._id}`);
+                          }}
                           className="btn btn-secondary btn-sm"
                         >
                           <span className="btn-icon">📍</span>
@@ -625,50 +630,54 @@ const OrdersPage = () => {
                       )}
 
                       {/* Cancel Order Button - for cancellable orders */}
-                      {(order.orderStatus && 
+                      {(order.orderStatus &&
                         ['order placed', 'placed', 'packed', 'processing', 'pending', 'confirmed'].includes(order.orderStatus.toLowerCase()) &&
                         !['delivered', 'shipped', 'cancelled', 'out for delivery'].includes(order.orderStatus.toLowerCase())
                       ) && (
-                        <button 
-                          onClick={() => {
-                            console.log('🔴 Cancel button clicked!', order);
-                            handleCancelOrder(order);
-                          }}
-                          className="btn btn-sm"
-                          style={{ 
-                            borderColor: '#EF4444', 
-                            color: '#EF4444',
-                            backgroundColor: 'transparent',
-                            border: '1px solid #EF4444',
-                            borderRadius: '6px',
-                            padding: '6px 12px',
-                            fontSize: '14px',
-                            fontWeight: '500',
-                            cursor: 'pointer',
-                            transition: 'all 0.2s ease'
-                          }}
-                          onMouseEnter={(e) => {
-                            e.target.style.backgroundColor = '#EF4444';
-                            e.target.style.color = 'white';
-                          }}
-                          onMouseLeave={(e) => {
-                            e.target.style.backgroundColor = 'transparent';
-                            e.target.style.color = '#EF4444';
-                          }}
-                          disabled={cancelling === (order._id || order.orderId)}
-                        >
-                          <span className="btn-icon" style={{ marginRight: '4px' }}>
-                            {cancelling === (order._id || order.orderId) ? '⏳' : '❌'}
-                          </span>
-                          <span>
-                            {cancelling === (order._id || order.orderId) ? 'Cancelling...' : 'Cancel Order'}
-                          </span>
-                        </button>
-                      )}
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              console.log('🔴 Cancel button clicked!', order);
+                              handleCancelOrder(order);
+                            }}
+                            className="btn btn-sm"
+                            style={{
+                              borderColor: '#EF4444',
+                              color: '#EF4444',
+                              backgroundColor: 'transparent',
+                              border: '1px solid #EF4444',
+                              borderRadius: '6px',
+                              padding: '6px 12px',
+                              fontSize: '14px',
+                              fontWeight: '500',
+                              cursor: 'pointer',
+                              transition: 'all 0.2s ease'
+                            }}
+                            onMouseEnter={(e) => {
+                              e.target.style.backgroundColor = '#EF4444';
+                              e.target.style.color = 'white';
+                            }}
+                            onMouseLeave={(e) => {
+                              e.target.style.backgroundColor = 'transparent';
+                              e.target.style.color = '#EF4444';
+                            }}
+                            disabled={cancelling === (order._id || order.orderId)}
+                          >
+                            <span className="btn-icon" style={{ marginRight: '4px' }}>
+                              {cancelling === (order._id || order.orderId) ? '⏳' : '❌'}
+                            </span>
+                            <span>
+                              {cancelling === (order._id || order.orderId) ? 'Cancelling...' : 'Cancel Order'}
+                            </span>
+                          </button>
+                        )}
 
                       {order.orderStatus?.toLowerCase() === 'delivered' && (
-                        <button 
-                          onClick={() => handleReorder(order)}
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleReorder(order);
+                          }}
                           className="btn btn-primary btn-sm"
                         >
                           <span className="btn-icon">🔄</span>

@@ -8,61 +8,62 @@
 }
 
 .footer-container {
-  max-width: 1200px;
+  max-width: 1600px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 3rem;
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 2.5fr 1fr 1fr 2fr;
-  gap: 3rem;
-  padding: 4rem 0 2rem;
+  grid-template-columns: 2fr 1fr 1fr 2fr;
+  gap: 5rem;
+  padding: 5rem 0 3rem;
   position: relative;
   z-index: 2;
 }
 
 /* Company Section */
 .company-section {
-  max-width: 400px;
+  max-width: 500px;
 }
 
 .company-header {
   display: flex;
   align-items: center;
-  margin-bottom: 1.5rem;
-  gap: 1rem;
+  margin-bottom: 2rem;
+  gap: 1.5rem;
 }
 
 .logo-container {
   background: #ffffff;
-  padding: 8px;
-  border-radius: 8px;
+  padding: 10px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .footer-logo {
-  height: 40px;
+  height: 55px; /* Increased logo size */
   width: auto;
 }
 
 .company-name {
   color: #ffffff;
-  font-size: 1.4rem;
-  font-weight: 700;
+  font-size: 1.8rem; /* Increased size */
+  font-weight: 800;
   margin: 0;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
   text-transform: uppercase;
 }
 
 .company-description {
-  color: #cbd5e0;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
+  color: #e2e8f0;
+  font-size: 1.1rem; /* Increased size */
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  font-weight: 500;
 }
 
 /* Read More Button */
@@ -70,35 +71,35 @@
   display: inline-block;
   background: #000000;
   color: #ffffff;
-  padding: 12px 24px;
-  border-radius: 6px;
+  padding: 14px 32px;
+  border-radius: 8px;
   text-decoration: none;
-  font-weight: 600;
-  font-size: 0.9rem;
-  transition: all 0.3s ease;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   border: 2px solid #000000;
 }
 
 .read-more-btn:hover {
   background: #ffffff;
   color: #000000;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 /* Section Titles with Underline */
 .section-title {
   color: #ffffff;
-  font-size: 1.2rem;
-  font-weight: 700;
-  margin-bottom: 1.5rem;
+  font-size: 1.4rem; /* Increased size */
+  font-weight: 800;
+  margin-bottom: 2.5rem;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 1.5px;
 }
 
 .title-underline {
   position: relative;
-  padding-bottom: 8px;
+  padding-bottom: 12px;
 }
 
 .title-underline::after {
@@ -106,8 +107,8 @@
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 40px;
-  height: 3px;
+  width: 50px;
+  height: 4px;
   background: #ffffff;
 }
 
@@ -119,63 +120,50 @@
 }
 
 .footer-links li {
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .footer-links a {
   color: #cbd5e0;
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: 1.1rem; /* Increased size */
+  font-weight: 500;
   transition: all 0.3s ease;
   position: relative;
-  padding-left: 0;
 }
 
 .footer-links a:hover {
   color: #ffffff;
-  padding-left: 8px;
-}
-
-.footer-links a::before {
-  content: '→';
-  position: absolute;
-  left: -20px;
-  opacity: 0;
-  transition: all 0.3s ease;
-}
-
-.footer-links a:hover::before {
-  opacity: 1;
-  left: -12px;
+  padding-left: 10px;
 }
 
 /* Contact Section */
 .contact-section {
-  max-width: 350px;
+  max-width: 500px; /* Increased width */
 }
 
 .contact-info {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 2rem;
 }
 
 .contact-item {
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .contact-icon-wrapper {
   background: #ffffff;
   border-radius: 50%;
-  padding: 12px;
+  padding: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
-  height: 44px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  min-width: 54px; /* Slightly bigger icons */
+  height: 54px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .contact-icon {
@@ -190,21 +178,23 @@
 }
 
 .contact-details p {
-  color: #cbd5e0;
+  color: #000000 !important;
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.5;
+  font-size: 1.15rem; /* Increased font size for better readability */
+  line-height: 1.6;
+  font-weight: 600;
 }
 
 .contact-details a {
-  color: #ffffff;
+  color: #000000 !important;
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 1.15rem;
   transition: all 0.3s ease;
 }
 
 .contact-details a:hover {
-  color: #f7fafc;
+  opacity: 0.8;
   text-decoration: underline;
 }
 

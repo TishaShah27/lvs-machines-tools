@@ -31,7 +31,7 @@ const OrderConfirmationPageEnhanced = () => {
   const fetchOrderDetails = async () => {
     try {
       setLoading(true);
-      const response = await axios.get(`http://localhost:5000/api/order/${orderId}`);
+      const response = await axios.get(`/api/order/${orderId}`);
       
       if (response.data.success) {
         setOrder(response.data.order);

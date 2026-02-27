@@ -19,7 +19,7 @@ const OrdersPage = () => {
       setLoading(true);
       const userId = localStorage.getItem('userId') || 'demo-user-123';
       
-      const response = await fetch(`http://localhost:5000/api/orders?userId=${userId}`);
+      const response = await fetch(`/api/orders?userId=${userId}`);
       const data = await response.json();
       
       if (data.success) {
@@ -45,7 +45,7 @@ const OrdersPage = () => {
     try {
       setCancelling(orderId);
       
-      const response = await fetch(`http://localhost:5000/api/orders/${orderId}/cancel`, {
+      const response = await fetch(`/api/orders/${orderId}/cancel`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',

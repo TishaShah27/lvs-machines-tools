@@ -89,9 +89,10 @@
 }
 
 .category-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-  border-color: #d1d5db;
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(255, 215, 0, 0.15), 0 8px 20px rgba(0, 0, 0, 0.06);
+  border-color: #ffd700;
+  background: linear-gradient(135deg, #ffffff 0%, rgba(255, 215, 0, 0.02) 100%);
 }
 
 /* Category Icon */

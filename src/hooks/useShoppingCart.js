@@ -14,7 +14,7 @@ export const useShoppingCart = () => {
     try {
       setIsLoading(true);
       const userId = getUserId();
-      const response = await axios.get(`http://localhost:5000/api/cart/${userId}`);
+      const response = await axios.get(`/api/cart/${userId}`);
       
       if (response.data.success && response.data.items) {
         setCartItems(response.data.items);
@@ -33,7 +33,7 @@ export const useShoppingCart = () => {
   const addToCart = async (productId, quantity = 1, price) => {
     try {
       const userId = getUserId();
-      const response = await axios.post('http://localhost:5000/api/cart/add', {
+      const response = await axios.post('/api/cart/add', {
         userId,
         productId,
         quantity,
@@ -57,7 +57,7 @@ export const useShoppingCart = () => {
   const removeFromCart = async (productId) => {
     try {
       const userId = getUserId();
-      const response = await axios.delete(`http://localhost:5000/api/cart/remove`, {
+      const response = await axios.delete(`/api/cart/remove`, {
         data: { userId, productId }
       });
 
@@ -76,7 +76,7 @@ export const useShoppingCart = () => {
   const updateQuantity = async (productId, quantity) => {
     try {
       const userId = getUserId();
-      const response = await axios.put('http://localhost:5000/api/cart/update', {
+      const response = await axios.put('/api/cart/update', {
         userId,
         productId,
         quantity
@@ -97,7 +97,7 @@ export const useShoppingCart = () => {
   const clearCart = async () => {
     try {
       const userId = getUserId();
-      const response = await axios.delete(`http://localhost:5000/api/cart/clear/${userId}`);
+      const response = await axios.delete(`/api/cart/clear/${userId}`);
 
       if (response.data.success) {
         setCartItems([]);

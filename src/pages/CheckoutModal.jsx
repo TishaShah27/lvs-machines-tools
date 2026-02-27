@@ -36,7 +36,7 @@ const CheckoutModal = ({
         paymentMethod
       };
 
-      const response = await axios.post('http://localhost:5000/api/orders/place', orderData);
+      const response = await axios.post('/api/orders/place', orderData);
 
       if (response.data.success) {
         if (paymentMethod === 'razorpay' && response.data.razorpayOrderId) {
@@ -68,7 +68,7 @@ const CheckoutModal = ({
       handler: async function (response) {
         try {
           // Verify payment
-          await axios.post('http://localhost:5000/api/orders/payment/verify', {
+          await axios.post('/api/orders/payment/verify', {
             razorpay_order_id: response.razorpay_order_id,
             razorpay_payment_id: response.razorpay_payment_id,
             razorpay_signature: response.razorpay_signature

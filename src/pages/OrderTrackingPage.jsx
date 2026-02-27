@@ -15,7 +15,7 @@ const OrderTrackingPage = () => {
     const fetchOrderDetails = async () => {
       try {
         setLoading(true);
-        const response = await axios.get(`http://localhost:5000/api/orders/track/${orderId}`);
+        const response = await axios.get(`/api/orders/track/${orderId}`);
         
         if (response.data.success) {
           setOrder(response.data.order);
@@ -45,7 +45,7 @@ const OrderTrackingPage = () => {
 
     try {
       setCancelling(true);
-      const response = await axios.post(`http://localhost:5000/api/orders/cancel/${orderId}`);
+      const response = await axios.post(`/api/orders/cancel/${orderId}`);
       
       if (response.data.success) {
         setOrder(prev => ({ ...prev, orderStatus: 'cancelled' }));

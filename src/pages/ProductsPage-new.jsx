@@ -81,8 +81,8 @@ const ProductsPage = () => {
     try {
       setLoading(true);
       const [categoriesRes, productsRes] = await Promise.all([
-        axios.get('http://localhost:5000/api/categories'),
-        axios.get('http://localhost:5000/api/products')
+        axios.get('/api/categories'),
+        axios.get('/api/products')
       ]);
       
       setCategories(categoriesRes.data.data || []);

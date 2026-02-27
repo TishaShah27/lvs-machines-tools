@@ -19,10 +19,10 @@ const CartPage = () => {
         console.log('Fetching cart items for userId:', userId);
         setLoading(true);
         setError(''); // Clear previous errors
-        
-        const response = await axios.get(`http://localhost:5000/api/cart/${userId}`);
+
+        const response = await axios.get(`/api/cart/${userId}`);
         console.log('Cart API response:', response.data);
-        
+
         if (response.data.success) {
           // Filter out items with null productId to prevent errors
           const validItems = (response.data.items || []).filter(item => item.productId);
@@ -48,7 +48,7 @@ const CartPage = () => {
 
   const updateQuantity = async (productId, newQuantity) => {
     try {
-      const response = await axios.put('http://localhost:5000/api/cart/update', {
+      const response = await axios.put('/api/cart/update', {
         userId,
         productId,
         quantity: newQuantity
@@ -58,9 +58,9 @@ const CartPage = () => {
         if (newQuantity <= 0) {
           setCartItems(items => items.filter(item => item.productId?._id !== productId));
         } else {
-          setCartItems(items => 
-            items.map(item => 
-              item.productId?._id === productId 
+          setCartItems(items =>
+            items.map(item =>
+              item.productId?._id === productId
                 ? { ...item, quantity: newQuantity }
                 : item
             )
@@ -75,7 +75,7 @@ const CartPage = () => {
 
   const removeItem = async (productId) => {
     try {
-      const response = await axios.post('http://localhost:5000/api/cart/remove', {
+      const response = await axios.post('/api/cart/remove', {
         userId,
         productId
       });
@@ -108,17 +108,17 @@ const CartPage = () => {
   const handleCheckout = () => {
     console.log('Checkout button clicked!');
     console.log('Cart items:', cartItems);
-    
+
     if (cartItems.length === 0) {
       console.log('Cart is empty, showing error');
       setError('Your cart is empty');
       return;
     }
-    
+
     console.log('Saving cart items to localStorage and navigating...');
     // Save cart items to localStorage for checkout page
     localStorage.setItem('lvsCartItems', JSON.stringify(cartItems));
-    
+
     // Navigate to checkout page
     console.log('Navigating to /checkout');
     navigate('/checkout');
@@ -175,18 +175,18 @@ const CartPage = () => {
               <h2>Your cart is empty</h2>
               <p>Add some products to your cart to get started</p>
               <div className="empty-cart-actions">
-                <button 
-                  className="continue-shopping-btn" 
+                <button
+                  className="continue-shopping-btn"
                   onClick={() => navigate('/categories')}
                 >
                   <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"/>
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 1v6M16 1v6"/>
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 1v6M16 1v6" />
                   </svg>
                   Continue Shopping
                 </button>
-                <button 
-                  className="browse-categories-btn" 
+                <button
+                  className="browse-categories-btn"
                   onClick={() => navigate('/categories')}
                 >
                   Browse Categories
@@ -200,12 +200,12 @@ const CartPage = () => {
               {cartItems.map((item) => (
                 <div key={item._id} className="cart-item">
                   <div className="item-image">
-                    <img 
-                      src={item.productId?.images?.[0] || '/images/placeholder-product.svg'} 
+                    <img
+                      src={item.productId?.image || '/images/placeholder-product.svg'}
                       alt={item.productId?.name || 'Product'}
                     />
                   </div>
-                  
+
                   <div className="item-details">
                     <h3>{item.productId?.name || 'Product Name'}</h3>
                     <p className="item-brand">{item.productId?.brand || 'LVS Machine Tools'}</p>
@@ -213,14 +213,14 @@ const CartPage = () => {
                   </div>
 
                   <div className="item-quantity">
-                    <button 
+                    <button
                       className="qty-btn"
                       onClick={() => updateQuantity(item.productId?._id, item.quantity - 1)}
                     >
                       -
                     </button>
                     <span className="qty-value">{item.quantity}</span>
-                    <button 
+                    <button
                       className="qty-btn"
                       onClick={() => updateQuantity(item.productId?._id, item.quantity + 1)}
                     >
@@ -230,7 +230,7 @@ const CartPage = () => {
 
                   <div className="item-total">
                     <p>₹{((item.price || 0) * item.quantity).toLocaleString()}</p>
-                    <button 
+                    <button
                       className="remove-btn"
                       onClick={() => removeItem(item.productId?._id)}
                     >
@@ -243,28 +243,28 @@ const CartPage = () => {
 
             <div className="cart-summary">
               <h3>Order Summary</h3>
-              
+
               <div className="summary-row">
                 <span>Subtotal:</span>
                 <span>₹{getSubtotal().toLocaleString()}</span>
               </div>
-              
+
               <div className="summary-row">
                 <span>Tax (GST 18%):</span>
                 <span>₹{getTax().toLocaleString()}</span>
               </div>
-              
+
               <div className="summary-row">
                 <span>Delivery:</span>
                 <span>{getDeliveryCharge() === 0 ? 'Free' : `₹${getDeliveryCharge()}`}</span>
               </div>
-              
+
               <div className="summary-row total">
                 <span>Total:</span>
                 <span>₹{getTotal().toLocaleString()}</span>
               </div>
 
-              <button 
+              <button
                 className="btn btn-primary checkout-btn"
                 onClick={handleCheckout}
               >

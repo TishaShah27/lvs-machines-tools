@@ -71,7 +71,7 @@ const CheckoutPageEnhanced = () => {
   const fetchCartItems = async () => {
     try {
       const userId = localStorage.getItem('userId') || 'demo-user-123';
-      const response = await axios.get(`http://localhost:5000/api/cart/${userId}`);
+      const response = await axios.get(`/api/cart/${userId}`);
       
       if (response.data.success && response.data.items) {
         setCartItems(response.data.items);
@@ -228,7 +228,7 @@ const CheckoutPageEnhanced = () => {
 
     console.log('Processing COD order:', orderData);
 
-    const response = await axios.post('http://localhost:5000/api/orders/place', orderData);
+    const response = await axios.post('/api/orders/place', orderData);
 
     if (response.data.success) {
       // Clear cart
@@ -299,7 +299,7 @@ const CheckoutPageEnhanced = () => {
       shipping: calculations.shipping
     };
 
-    const response = await axios.post('http://localhost:5000/api/orders/place', orderData);
+    const response = await axios.post('/api/orders/place', orderData);
 
     if (response.data.success) {
       localStorage.removeItem('lvsCartItems');
@@ -370,7 +370,7 @@ const CheckoutPageEnhanced = () => {
     console.log('Processing Razorpay payment:', orderData);
 
     // Create Razorpay order
-    const response = await axios.post('http://localhost:5000/api/orders/place', orderData);
+    const response = await axios.post('/api/orders/place', orderData);
     
     if (!response.data.success) {
       throw new Error(response.data.message || 'Failed to create Razorpay order');
@@ -389,7 +389,7 @@ const CheckoutPageEnhanced = () => {
           console.log('Razorpay payment successful:', razorpayResponse);
           
           // Verify payment with backend
-          const verifyResponse = await axios.post('http://localhost:5000/api/orders/verify-payment', {
+          const verifyResponse = await axios.post('/api/orders/verify-payment', {
             razorpay_order_id: razorpayResponse.razorpay_order_id,
             razorpay_payment_id: razorpayResponse.razorpay_payment_id,
             razorpay_signature: razorpayResponse.razorpay_signature,
